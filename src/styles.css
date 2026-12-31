@@ -371,7 +371,7 @@ footer { position: absolute; left: var(--margin); bottom: calc(21 * var(--u)); }
   .project .nav { padding-bottom: 0; background: none; }
   .project .nav a:active { color: var(--text); }
   .controls > :last-child:active { color: var(--text); }
-  .details { inset: 50px var(--margin) auto; display: grid; gap: 1px; height: auto; line-height: 1.35; }
+  .details { inset: 50px var(--margin) auto; display: grid; gap: 1px; height: auto; line-height: 1.35; text-align: center; }
   .details > :nth-child(n) { position: static; transform: none; white-space: normal; }
   .details > :nth-child(n + 3) { color: var(--text-muted); }
   .slides { inset: var(--top) 0 var(--bottom); }

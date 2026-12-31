@@ -317,8 +317,9 @@ footer { position: absolute; left: var(--margin); bottom: calc(21 * var(--u)); }
     --u: min(100vw / 390, 100svh / 660);
     --margin: 20px;
     --small: 11px;
-    --top: 140px;    /* room for the name and project details */
-    --bottom: 72px;  /* room for the dots and "Next project" */
+    --top: 96px;     /* room for the name, project and firm */
+    --more: 42px;    /* and for the other project details, on the first screen */
+    --bottom: 96px;  /* room for the dots and "Next project" */
   }
   body { min-width: 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .body { font-size: 15px; }
@@ -339,13 +340,13 @@ footer { position: absolute; left: var(--margin); bottom: calc(21 * var(--u)); }
     position: fixed;
     z-index: 1;
     inset: auto 0 0;
-    height: 72px;
+    height: 88px;
     background: linear-gradient(transparent, var(--background) 50%);
     pointer-events: none;
   }
-  .filter-toggle, .to-top { position: fixed; z-index: 1; bottom: 20px; }
+  .filter-toggle, .to-top { position: fixed; z-index: 1; bottom: 36px; }
   .to-top svg { width: 10px; }
-  .index footer { bottom: 64px; }
+  .index footer { bottom: 76px; }
   .filters > ul {
     z-index: 2;
     inset: 0;
@@ -373,7 +374,9 @@ footer { position: absolute; left: var(--margin); bottom: calc(21 * var(--u)); }
   .controls > :last-child:active { color: var(--text); }
   .details { inset: 50px var(--margin) auto; display: grid; gap: 1px; height: auto; line-height: 1.35; text-align: center; }
   .details > :nth-child(n) { position: static; transform: none; white-space: normal; }
-  .details > :nth-child(n + 3) { color: var(--text-muted); }
+  /* These fade out as the first screen leaves. project.js sets --from-first: 0 there, 1 on the next one. */
+  .details > :nth-child(n + 3) { color: var(--text-muted); opacity: calc(1 - 2 * var(--from-first, 0)); }
+  .details > :nth-child(3) { margin-top: 10px; }
   .slides { inset: var(--top) 0 var(--bottom); }
   .slide { display: contents; }
   .group {
@@ -406,18 +409,19 @@ footer { position: absolute; left: var(--margin); bottom: calc(21 * var(--u)); }
   .caption, .caption[class*='color-'], .text[class*='color-'] { color: var(--text); }
   .caption.color-muted { color: var(--text-muted); }
 
-  /* The first screen: a smaller image with the text centered under it, and space around both */
+  /* The first screen: a smaller image with the text centered under it, and equal space around both */
   .has-text {
-    --room: calc(100svh - var(--top) - var(--bottom) - var(--lines) * 16px - 64px);
+    --room: calc(100svh - var(--top) - var(--bottom) - var(--more) - var(--lines) * 16px - 78px);
     --fit: min(100vw - 2 * var(--margin), var(--room) / var(--rows));
     display: flex;
     flex-direction: column;
-    gap: 28px;
-    padding: 20px var(--margin) 8px;
+    justify-content: space-evenly;
+    gap: 0;
+    padding: var(--more) var(--margin) 0;
   }
   .has-text > * { flex: none; }
-  .has-text > :first-child { width: max(var(--fit), 40%); margin: auto auto 0; }
-  .text { order: 99; margin-bottom: auto; text-align: center; transform: none; }
+  .has-text > :first-child { width: max(var(--fit), 36%); margin: 14px auto; }
+  .text { order: 99; text-align: center; transform: none; }
   .text .body { margin: 8px 0; }
   .text br { display: none; }
 

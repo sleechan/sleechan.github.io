@@ -22,7 +22,10 @@ function startProject(signal) {
   let frame = 0;
 
   // Places every slide relative to the current position, the short way around the loop.
+  const details = document.querySelector('.details');
   function draw() {
+    const fromFirst = Math.abs(wrap(position + count / 2) - count / 2);
+    details.style.setProperty('--from-first', Math.min(1, fromFirst).toFixed(3));
     slides.forEach((slide, i) => {
       const offset = wrap(i - position + count / 2) - count / 2;
       slide.hidden = Math.abs(offset) >= 1;

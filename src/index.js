@@ -141,9 +141,22 @@ function startIndex(signal, linked) {
     updateCurrent();
   }
 
+  // On phones, the filters open from a button that shows which one is on.
+  const filters = document.querySelector('.filters');
+  const toggle = document.querySelector('.filter-toggle');
+  function openFilters(open) {
+    filters.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open);
+    const on = buttons.find((button) => button.dataset.filter === active);
+    toggle.innerHTML = open ? 'Close' : `Filter: ${on.innerHTML}`;
+  }
+  toggle.addEventListener('click', () => openFilters(!filters.classList.contains('is-open')));
+  addEventListener('keydown', (event) => { if (event.key === 'Escape') openFilters(false); }, { signal });
+
   function choose(filter) {
     active = filter;
     applyFilters();
+    openFilters(false);
   }
 
   for (const button of buttons) {

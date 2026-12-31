@@ -38,6 +38,10 @@ An `.mp4` works anywhere an image does. It loops silently while its slide is sho
 
 The slide dots and the "Next project" link work themselves out.
 
+## Phones
+
+A phone held upright gets its own layout, made from the same content, so there is nothing extra to fill in. A slide's images are split into groups that people swipe through: images above each other stay together, captions follow their images, and text goes under the first image. The styles are at the end of `src/styles.css`. Tablets and sideways phones show the desktop layout, scaled down.
+
 ## Publishing
 
 Every change to the `main` branch rebuilds the site and puts it live at https://sleechan.github.io within a few minutes. The Actions tab on GitHub shows each run.

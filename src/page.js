@@ -10,6 +10,19 @@
   const canSwap = location.protocol !== 'file:';
   const wait = (time) => new Promise((resolve) => setTimeout(resolve, time));
   if (!reducedMotion.matches) state.add('is-arriving');
+
+  // Tablets and sideways phones get the desktop layout, scaled down. Computers ignore this.
+  const phone = matchMedia('(max-width: 700px)'); // same as in styles.css
+  const upright = matchMedia('(orientation: portrait)');
+  function setScale() {
+    const isPhone = Math.min(screen.width, screen.height) < 600 && upright.matches;
+    document.querySelector('meta[name=viewport]').content = `width=${isPhone ? 'device-width' : 1280}`;
+  }
+  setScale();
+  upright.addEventListener('change', setScale);
+  // The two layouts work differently, so the page starts over when it switches.
+  phone.addEventListener('change', () => (canSwap ? go(location.href, false) : location.reload()));
+
   if (canSwap) history.scrollRestoration = 'manual';
 
   let leaving; // tells the current page's script to stop when the page is replaced
@@ -41,7 +54,7 @@
   async function arrive(project) {
     leaving = new AbortController();
     if (document.body.matches('.index')) startIndex(leaving.signal, project);
-    if (document.body.matches('.project')) startProject(leaving.signal);
+    if (document.body.matches('.project')) (phone.matches ? startPhoneProject : startProject)(leaving.signal);
     if (canSwap) {
       fetchPage(location.href).catch(() => {}); // for coming back here
       for (const link of document.querySelectorAll('a[href]')) {

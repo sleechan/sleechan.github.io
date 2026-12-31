@@ -93,32 +93,102 @@ function bleedSide({ box: [x, y, w, h], crop }) {
   return null;
 }
 
-function slideContent(slide, folder, first) {
-  const bleeds = [];
-  const placed = [];
-  for (const item of slide.media) {
-    const html = media(folder, item, { lazy: !first });
-    const side = bleedSide(item);
-    if (side) {
-      bleeds.push(`<div class="bleed bleed-${side}"><div class="bleed-frame" style="--ratio:${item.box[2] / item.box[3]}">${html}</div></div>`);
+// On a phone, each group of a slide becomes its own screen to swipe to. Images that sit above
+// each other share a group. A caption joins the group it is centered on, and text joins the first.
+function phoneGroups({ media, text = [], captions = [] }) {
+  const right = ({ box }) => box[0] + box[2];
+  const center = ({ box }) => box[0] + box[2] / 2;
+  let groups = [];
+  for (const item of [...media].sort((a, b) => a.box[0] - b.box[0])) {
+    const last = groups.at(-1);
+    if (last && item.box[0] < last.end - 5) {
+      last.media.push(item);
+      last.end = Math.max(last.end, right(item));
     } else {
-      placed.push(`<figure class="placed" style="${place(item.box)}">${html}</figure>`);
+      groups.push({ media: [item], captions: [], text: [], start: item.box[0], end: right(item) });
     }
   }
-  for (const block of slide.text ?? []) {
-    placed.push(`<div class="text${block.align ? ` align-${block.align}` : ''}${block.color ? ` color-${block.color}` : ''}${block.anchor ? ` anchor-${block.anchor}` : ''}" style="${place(block.box)}">
+  const groupOf = (item) => groups.find((g) => center(item) >= g.start && center(item) <= g.end);
+  // One caption for a whole row of images keeps them together.
+  const together = captions.length === 1 && (groups.length > 2 || !groupOf(captions[0]));
+  if (together) groups = [{ media: [...media], captions: [], text: [], together }];
+  for (const caption of captions) (together ? groups[0] : groupOf(caption)).captions.push(caption);
+  groups[0].text.push(...text);
+  return groups;
+}
+
+// In Figma, some boxes are bigger than the image in them, to line up with others. On a phone that is
+// just wasted space, so the box shrinks to the image. Returns its shape and where the image sits in it.
+function trimmed({ box: [, , w, h], crop: [left, top, width, height] = [0, 0, 1, 1] }) {
+  const [l, t] = [Math.max(left, 0), Math.max(top, 0)];
+  const [across, down] = [Math.min(left + width, 1) - l, Math.min(top + height, 1) - t];
+  const ratio = (w * across / width) / (h * down / height);
+  const percent = (value) => `${+(value * 100).toFixed(3)}%`;
+  const isSame = Math.abs(across - width) + Math.abs(down - height) < 0.001;
+  return {
+    ratio,
+    style: `--shape:${ratio.toFixed(4)}${isSame ? '' : `;--left:${percent(-l / across)};--top:${percent(-t / down)};--across:${percent(1 / across)};--down:${percent(1 / down)}`}`,
+    className: isSame ? '' : ' is-trimmed',
+  };
+}
+
+// Works out the order, the number of images side by side and the largest size that fits on a phone.
+// `rows` is the height of all rows of images, for images 1 wide. `lines` is a guess at the text height.
+function phoneLayout(group) {
+  const items = [...group.media, ...group.captions].sort((a, b) => a.box[1] - b.box[1] || a.box[0] - b.box[0]);
+  const layout = new Map();
+  let rows = 0;
+  let lines = 0;
+  const small = group.together && group.media.every((item) => item.box[2] < 400);
+  for (const kind of [group.media, group.captions]) {
+    for (const item of kind) {
+      const row = small && kind === group.media ? 2 : kind.filter((other) => Math.abs(other.box[1] - item.box[1]) <= 3).length;
+      layout.set(item, `--order:${items.indexOf(item)};--span:${12 / row}`);
+      if (kind === group.media) rows += 1 / trimmed(item).ratio / row;
+      else lines += 2 / row;
+    }
+  }
+  if (small) {
+    rows = Math.ceil(group.media.length / 2) / trimmed(group.media[0]).ratio / 2;
+    const last = items.filter((item) => group.media.includes(item)).at(-1);
+    if (group.media.length % 2) layout.set(last, `${layout.get(last)};--column:4`); // centered on its own row
+  }
+  for (const { title, body, role } of group.text) {
+    lines += 1.5 + (title ? Math.ceil(title.length / 34) : 0) + Math.ceil((body ?? '').length / 48) * 1.4 + (role ? 1 + Math.ceil(role.length / 36) : 0);
+  }
+  return { layout, rows, lines };
+}
+
+function slideContent(slide, folder, first) {
+  return phoneGroups(slide).map((group) => {
+    const { layout, rows, lines } = phoneLayout(group);
+    const bleeds = [];
+    const placed = [];
+    for (const item of group.media) {
+      const html = media(folder, item, { lazy: !first });
+      const side = bleedSide(item);
+      if (side) {
+        bleeds.push(`<div class="bleed bleed-${side}" style="${layout.get(item)}"><div class="bleed-frame" style="--ratio:${item.box[2] / item.box[3]}">${html}</div></div>`);
+      } else {
+        const { style, className } = trimmed(item);
+        placed.push(`<figure class="placed${className}" style="${place(item.box)};${layout.get(item)};${style}">${html}</figure>`);
+      }
+    }
+    for (const block of group.text) {
+      placed.push(`<div class="text${block.align ? ` align-${block.align}` : ''}${block.color ? ` color-${block.color}` : ''}${block.anchor ? ` anchor-${block.anchor}` : ''}" style="${place(block.box)}">
 ${block.title ? `<h2 class="strong">${esc(block.title)}</h2>` : ''}
-${block.body ? `<p class="body">${esc(block.body).replace(/\n/g, '<br>')}</p>` : ''}
+${block.body ? `<p class="body">${esc(block.body).replace(/\n/g, ' <br>')}</p>` : ''}
 ${block.role ? `<p class="light">${esc(block.role)}</p>` : ''}
 </div>`);
-  }
-  for (const caption of slide.captions ?? []) {
-    placed.push(`<p class="caption${caption.style ? ` ${caption.style}` : ''}${caption.color ? ` color-${caption.color}` : ''}" style="${place(caption.box)}">${esc(caption.text)}</p>`);
-  }
-  return `${bleeds.join('\n')}
-<div class="canvas">
-${placed.join('\n')}
+    }
+    for (const caption of group.captions) {
+      placed.push(`<p class="caption${caption.style ? ` ${caption.style}` : ''}${caption.color ? ` color-${caption.color}` : ''}" style="${place(caption.box)};${layout.get(caption)}">${esc(caption.text)}</p>`);
+    }
+    const kind = `${group.text.length ? ' has-text' : ''}${bleeds.length ? ' has-bleed' : ''}`;
+    return `<div class="group${kind}" style="--rows:${rows.toFixed(4)};--lines:${lines.toFixed(1)}">
+${[...bleeds, ...placed].join('\n')}
 </div>`;
+  }).join('\n');
 }
 
 const copyright = `© ${esc(site.name)} ${new Date().getFullYear()}`;
@@ -128,8 +198,8 @@ function page({ title, bodyClass, main, home = 'index.html' }) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- Phone and tablet layouts come later. Until then, small screens show the desktop layout scaled down. -->
-<meta name="viewport" content="width=1280">
+<!-- For phones held upright. page.js switches tablets and sideways phones to the desktop layout, scaled down. -->
+<meta name="viewport" content="width=device-width">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(site.description)}">
 <link rel="icon" href="data:,">
@@ -167,6 +237,7 @@ function indexPage() {
     bodyClass: 'index',
     main: `<section class="filters" aria-labelledby="filter-heading">
 <h2 class="side-heading light" id="filter-heading">Filter by discipline</h2>
+<button type="button" class="filter-toggle" aria-expanded="false">Filter: <span>All</span></button>
 <ul>
 ${filterList([{ label: 'All', tags: [] }, ...site.filters])}
 </ul>

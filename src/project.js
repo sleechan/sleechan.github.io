@@ -76,6 +76,15 @@ function startProject(signal) {
   frameArea.addEventListener('click', () => {
     if (getSelection().isCollapsed) show(target + 1); // not when someone is selecting text
   });
+  // Swiping, on tablets and sideways phones
+  let touch = null;
+  frameArea.addEventListener('touchstart', (event) => { touch = event.touches.length === 1 ? event.touches[0] : null; }, { passive: true });
+  frameArea.addEventListener('touchend', (event) => {
+    if (!touch) return;
+    const across = event.changedTouches[0].clientX - touch.clientX;
+    const down = event.changedTouches[0].clientY - touch.clientY;
+    if (Math.abs(across) > 40 && Math.abs(across) > Math.abs(down)) show(target - Math.sign(across));
+  });
   // A mouse click shouldn't leave an outline on a button when the arrow keys are used next.
   addEventListener('click', (event) => { if (event.detail) event.target.closest('button')?.blur(); }, { signal });
   addEventListener('keydown', (event) => {
@@ -103,4 +112,50 @@ function startProject(signal) {
   signal.addEventListener('abort', () => clearTimeout(timer));
 
   show(0);
+}
+
+// The same page on a phone: swiping is the browser's own sideways scrolling, one group at a time.
+// A tap goes to the next one, and the dots go to any of them.
+function startPhoneProject(signal) {
+  const frameArea = document.querySelector('.slides');
+  const groups = [...document.querySelectorAll('.group')];
+  const dotList = document.querySelector('.dots');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const slide of document.querySelectorAll('.slide')) slide.hidden = false;
+
+  dotList.innerHTML = groups.map((_, i) => `<button type="button" aria-label="Image ${i + 1} of ${groups.length}"></button>`).join('');
+  const dots = [...dotList.children];
+  let current = -1;
+
+  const show = (i) => frameArea.scrollTo({ left: i * frameArea.clientWidth, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+
+  function update() {
+    const position = frameArea.scrollLeft / frameArea.clientWidth;
+    groups.forEach((group, i) => group.style.setProperty('--away', Math.min(1, Math.abs(i - position)).toFixed(3)));
+    const nearest = Math.max(0, Math.min(groups.length - 1, Math.round(position)));
+    if (nearest === current) return;
+    current = nearest;
+    dots.forEach((dot, i) => {
+      if (i === current) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+    groups.forEach((group, i) => {
+      for (const video of group.querySelectorAll('video')) {
+        video.pause();
+        if (video.currentTime) video.currentTime = 0;
+        if (i === current) video.play().catch(() => {}); // refused in Low Power Mode, which leaves the still
+        else if (Math.abs(i - current) === 1) video.preload = 'metadata';
+      }
+      if (Math.abs(i - current) <= 1) for (const image of group.querySelectorAll('img')) image.loading = 'eager';
+    });
+  }
+
+  frameArea.addEventListener('scroll', update, { passive: true });
+  frameArea.addEventListener('click', () => {
+    if (getSelection().isCollapsed) show((current + 1) % groups.length);
+  });
+  dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+  addEventListener('resize', update, { signal });
+  addEventListener('pageshow', (event) => { if (event.persisted) { current = -1; update(); } }, { signal });
+  update();
 }

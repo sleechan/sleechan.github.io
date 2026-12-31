@@ -23,6 +23,7 @@
         },
         {
           "file": "floor-plan.webp",
+          "phone": "cropped",
           "alt": "Floor plan",
           "box": [638, 371, 551, 302],
           "crop": [0.0747, -0.0893, 1, 1.0165]

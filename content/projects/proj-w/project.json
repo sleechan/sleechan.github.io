@@ -17,6 +17,7 @@
       "media": [
         {
           "file": "cover.webp",
+          "phone": "cropped",
           "alt": "Dark planting lit with small points of light",
           "box": [0, 110, 1440, 732],
           "crop": [0, 0.0964, 1, 0.9037]

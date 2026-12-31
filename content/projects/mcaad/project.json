@@ -45,6 +45,7 @@
         },
         {
           "file": "flow-diagram.webp",
+          "phone": "cropped",
           "alt": "Interaction flow diagram",
           "box": [719, 93, 721, 423],
           "crop": [0, 0.0739, 0.9223, 0.9258]

@@ -40,7 +40,7 @@ The slide dots and the "Next project" link work themselves out.
 
 ## Phones
 
-A phone held upright gets its own layout, made from the same content, so there is nothing extra to fill in. A slide's images are split into groups that people swipe through: images above each other stay together, captions follow their images, and text goes under the first image. The styles are at the end of `src/styles.css`. Tablets and sideways phones show the desktop layout, scaled down.
+A phone held upright gets its own layout, made from the same content, so there is nothing extra to fill in. A slide's images are split into groups that people swipe through: images above each other stay together, captions follow their images, and text goes under the first image. Horizontal images and videos show whole on a phone, without their crop. If the crop hides something, such as a slide title or a page number, add `"phone": "cropped"` to that image to keep it. The styles are at the end of `src/styles.css`. Tablets and sideways phones show the desktop layout, scaled down.
 
 ## Publishing
 

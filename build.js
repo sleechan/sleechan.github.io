@@ -117,24 +117,43 @@ function phoneGroups({ media, text = [], captions = [] }) {
   return groups;
 }
 
-// In Figma, some boxes are bigger than the image in them, to line up with others. On a phone that is
-// just wasted space, so the box shrinks to the image. Returns its shape and where the image sits in it.
-function trimmed({ box: [, , w, h], crop: [left, top, width, height] = [0, 0, 1, 1] }) {
-  const [l, t] = [Math.max(left, 0), Math.max(top, 0)];
-  const [across, down] = [Math.min(left + width, 1) - l, Math.min(top + height, 1) - t];
-  const ratio = (w * across / width) / (h * down / height);
+// The shape (width / height) of a .webp file, read from its first bytes. A video uses its poster.
+function shapeOf(folder, item) {
+  const file = [item.poster, item.file].find((name) => name && /\.webp$/i.test(name));
+  const path = file && join(root, 'content', folder, file);
+  if (!path || !existsSync(path)) return null;
+  const bytes = readFileSync(path);
+  const format = bytes.toString('latin1', 12, 16);
+  if (format === 'VP8X') return (bytes.readUIntLE(24, 3) + 1) / (bytes.readUIntLE(27, 3) + 1);
+  if (format === 'VP8 ') return (bytes.readUInt16LE(26) & 0x3fff) / (bytes.readUInt16LE(28) & 0x3fff);
+  if (format !== 'VP8L') return null;
+  const bits = bytes.readUInt32LE(21);
+  return ((bits & 0x3fff) + 1) / (((bits >> 14) & 0x3fff) + 1);
+}
+
+// How much of an image a phone shows. Horizontal images and videos show whole, without their Figma
+// crop, unless it picks out a thin slice or `"phone": "cropped"` says that it hides something. Others keep their crop, but lose any empty
+// space around the image. Returns the shape and where the image sits in it.
+function phoneCrop(folder, item) {
+  const { box: [, , w, h], crop: [left, top, width, height] = [0, 0, 1, 1] } = item;
+  let [l, t] = [Math.max(left, 0), Math.max(top, 0)];
+  let [across, down] = [Math.min(left + width, 1) - l, Math.min(top + height, 1) - t];
+  let ratio = (w * across / width) / (h * down / height);
+  const shape = shapeOf(folder, item);
+  if (shape > 1.02 && across * down > 0.3 && item.phone !== 'cropped') {
+    [l, t, across, down] = [0, 0, 1, 1];
+    ratio = shape;
+  }
   const percent = (value) => `${+(value * 100).toFixed(3)}%`;
-  const isSame = Math.abs(across - width) + Math.abs(down - height) < 0.001;
   return {
     ratio,
-    style: `--shape:${ratio.toFixed(4)}${isSame ? '' : `;--left:${percent(-l / across)};--top:${percent(-t / down)};--across:${percent(1 / across)};--down:${percent(1 / down)}`}`,
-    className: isSame ? '' : ' is-trimmed',
+    style: `--shape:${ratio.toFixed(4)};--left:${percent(-l / across)};--top:${percent(-t / down)};--across:${percent(1 / across)};--down:${percent(1 / down)}`,
   };
 }
 
 // Works out the order, the number of images side by side and the largest size that fits on a phone.
 // `rows` is the height of all rows of images, for images 1 wide. `lines` is a guess at the text height.
-function phoneLayout(group) {
+function phoneLayout(group, folder) {
   const items = [...group.media, ...group.captions].sort((a, b) => a.box[1] - b.box[1] || a.box[0] - b.box[0]);
   const layout = new Map();
   let rows = 0;
@@ -144,12 +163,12 @@ function phoneLayout(group) {
     for (const item of kind) {
       const row = small && kind === group.media ? 2 : kind.filter((other) => Math.abs(other.box[1] - item.box[1]) <= 3).length;
       layout.set(item, `--order:${items.indexOf(item)};--span:${12 / row}`);
-      if (kind === group.media) rows += 1 / trimmed(item).ratio / row;
+      if (kind === group.media) rows += 1 / phoneCrop(folder, item).ratio / row;
       else lines += 2 / row;
     }
   }
   if (small) {
-    rows = Math.ceil(group.media.length / 2) / trimmed(group.media[0]).ratio / 2;
+    rows = Math.ceil(group.media.length / 2) / phoneCrop(folder, group.media[0]).ratio / 2;
     const last = items.filter((item) => group.media.includes(item)).at(-1);
     if (group.media.length % 2) layout.set(last, `${layout.get(last)};--column:4`); // centered on its own row
   }
@@ -161,17 +180,17 @@ function phoneLayout(group) {
 
 function slideContent(slide, folder, first) {
   return phoneGroups(slide).map((group) => {
-    const { layout, rows, lines } = phoneLayout(group);
+    const { layout, rows, lines } = phoneLayout(group, folder);
     const bleeds = [];
     const placed = [];
     for (const item of group.media) {
       const html = media(folder, item, { lazy: !first });
       const side = bleedSide(item);
+      const { style } = phoneCrop(folder, item);
       if (side) {
-        bleeds.push(`<div class="bleed bleed-${side}" style="${layout.get(item)}"><div class="bleed-frame" style="--ratio:${item.box[2] / item.box[3]}">${html}</div></div>`);
+        bleeds.push(`<div class="bleed bleed-${side}" style="${layout.get(item)};${style}"><div class="bleed-frame" style="--ratio:${item.box[2] / item.box[3]}">${html}</div></div>`);
       } else {
-        const { style, className } = trimmed(item);
-        placed.push(`<figure class="placed${className}" style="${place(item.box)};${layout.get(item)};${style}">${html}</figure>`);
+        placed.push(`<figure class="placed" style="${place(item.box)};${layout.get(item)};${style}">${html}</figure>`);
       }
     }
     for (const block of group.text) {

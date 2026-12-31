@@ -54,7 +54,7 @@
   async function arrive(project) {
     leaving = new AbortController();
     if (document.body.matches('.index')) startIndex(leaving.signal, project);
-    if (document.body.matches('.project')) (phone.matches ? startPhoneProject : startProject)(leaving.signal);
+    if (document.body.matches('.project')) startProject(leaving.signal);
     if (canSwap) {
       fetchPage(location.href).catch(() => {}); // for coming back here
       for (const link of document.querySelectorAll('a[href]')) {

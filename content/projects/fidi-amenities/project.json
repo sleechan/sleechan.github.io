@@ -1,0 +1,83 @@
+{
+  "title": "fidi amenities",
+  "firm": "williamscraig design",
+  "type": "interior renovation",
+  "location": "toronto, canada",
+  "date": "2015-2017",
+  "tags": [
+    "Architectural"
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "alt": "Yoga and flex space",
+    "crop": [0.1101, 0, 0.7798, 1]
+  },
+  "slides": [
+    {
+      "media": [
+        {
+          "file": "built.webp",
+          "alt": "The finished amenity space",
+          "box": [0, 110, 1440, 732],
+          "crop": [0.0025, 0.1833, 0.9949, 0.7042]
+        }
+      ],
+      "text": [
+        {
+          "box": [324, 701, 792],
+          "align": "center",
+          "title": "INTEGRATING WELLNESS INTO THE CORPORATE LIFESTYLE",
+          "body": "Formerly an underground parking area, the transformed space is designed to help corporate tenants incorporate wellness and activity seamlessly into their daily lives. From bike storage in place of car spaces to steam rooms and multi-use activity space, the program gives tenants multiple paths to a more active, balanced workday."
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "cover.webp",
+          "alt": "Yoga and flex space",
+          "box": [138, 202, 380, 460],
+          "crop": [0.0341, 0, 0.9319, 1]
+        },
+        {
+          "file": "flex-elevation.webp",
+          "alt": "Flex space elevation",
+          "box": [542, 202, 760, 460],
+          "crop": [0.0005, -0.7196, 1, 1.7051]
+        },
+        {
+          "file": "sauna-elevation.webp",
+          "alt": "Sauna elevation",
+          "box": [586, 172, 691, 228]
+        }
+      ],
+      "captions": [
+        {
+          "text": "yoga flex space",
+          "box": [138, 688, 380]
+        },
+        {
+          "text": "flex space + sauna elevations",
+          "box": [682, 688, 480]
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "sauna.webp",
+          "alt": "View of the sauna",
+          "box": [0, 110, 1440, 732],
+          "crop": [-0.2365, 0, 1.4729, 1]
+        }
+      ],
+      "captions": [
+        {
+          "text": "view of sauna",
+          "box": [480, 803, 480],
+          "color": "white"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "LUSH COSMETICS",
+  "firm": "williamscraig design",
+  "type": "RETAIL, INTERIOR RENOVATION",
+  "location": "VARIOUS LOCATIONS, US + CANADA",
+  "date": "2015-2017",
+  "tags": [
+    "Architectural"
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "alt": "Lush Fresh Handmade Cosmetics sign on a concrete wall"
+  },
+  "slides": [
+    {
+      "media": [
+        {
+          "file": "cover.webp",
+          "alt": "Lush Fresh Handmade Cosmetics sign on a concrete wall",
+          "box": [365, 202, 707, 426]
+        }
+      ],
+      "text": [
+        {
+          "box": [367, 647, 705],
+          "align": "center",
+          "title": "MAINTAINING BRAND IDENTITY FROM CONCEPT THROUGH COMPLETION",
+          "body": "Taking the client’s in-house design and overseeing changes through landlord and city reviews becomes a design challenge of maintaining brand identity with multiple stakeholders. The goal for each location is to balance requirements between the design team, landlord, and city to ensure the final result satisfied everyone — without losing what made the design recognizable."
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "storefront-drawing.webp",
+          "alt": "Storefront construction drawing",
+          "box": [727, 300, 653, 322]
+        },
+        {
+          "file": "storefront-elevation.webp",
+          "alt": "Storefront elevation",
+          "box": [56, 364, 632, 232]
+        }
+      ],
+      "captions": [
+        {
+          "text": "storefront elevation for halifax location",
+          "box": [530, 714, 380]
+        }
+      ]
+    }
+  ]
+}

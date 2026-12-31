@@ -1,0 +1,93 @@
+{
+  "title": "mayo clinic",
+  "firm": "foster + partners",
+  "type": "hospital design, architecture",
+  "location": "rochester, minnesota",
+  "date": "2021-2023",
+  "tags": [
+    "Architectural"
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "alt": "Exterior view of the hospital with curved white terraces",
+    "crop": [0.1719, 0, 0.3771, 1]
+  },
+  "slides": [
+    {
+      "media": [
+        {
+          "file": "exterior.webp",
+          "alt": "Exterior view of the hospital",
+          "box": [0, 110, 1440, 732],
+          "crop": [0, 0.068, 1, 0.932]
+        }
+      ],
+      "text": [
+        {
+          "box": [324, 701, 792],
+          "align": "center",
+          "color": "overlay",
+          "title": "DESIGNING THE HOSPITAL OF THE FUTURE",
+          "body": "A holistic approach to a new world-class facility for one of the country’s leading healthcare practices — designing for a curated patient experience, ensuring an integrated experience from arrival to campus through to treatment and care."
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "axon-1.webp",
+          "alt": "Axonometric diagram, base",
+          "box": [138, 240, 385, 217]
+        },
+        {
+          "file": "axon-6.webp",
+          "alt": "Axonometric diagram, roof",
+          "box": [923, 463, 386, 217]
+        },
+        {
+          "file": "axon-3.webp",
+          "alt": "Axonometric diagram, diagnostics and surgery",
+          "box": [923, 240, 386, 217]
+        },
+        {
+          "file": "axon-4.webp",
+          "alt": "Axonometric diagram, amenity floor",
+          "box": [138, 463, 385, 217]
+        },
+        {
+          "file": "axon-2.webp",
+          "alt": "Axonometric diagram, ground floor",
+          "box": [530, 240, 386, 217]
+        },
+        {
+          "file": "axon-5.webp",
+          "alt": "Axonometric diagram, typical floor",
+          "box": [530, 463, 386, 217]
+        }
+      ],
+      "captions": [
+        {
+          "text": "PROGRAMMING AXONOMETRIC DIAGRAMS",
+          "box": [530, 714, 380]
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "lobby.webp",
+          "alt": "Rendering of the lobby",
+          "box": [0, 110, 1440, 732],
+          "crop": [0, 0.0961, 1, 0.9037]
+        }
+      ],
+      "captions": [
+        {
+          "text": "lobby experience rendering",
+          "box": [480, 803, 480],
+          "color": "white"
+        }
+      ]
+    }
+  ]
+}

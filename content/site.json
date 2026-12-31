@@ -1,0 +1,64 @@
+{
+  "name": "Samantha Lee Chan",
+  "description": "Portfolio of Samantha Lee Chan, a designer working across architecture, art direction, and interactive technology.",
+  "filters": [
+    {
+      "label": "Architectural",
+      "tags": [
+        "Architectural"
+      ]
+    },
+    {
+      "label": "Experiential Design",
+      "tags": [
+        "Art Direction",
+        "Creative Tech"
+      ],
+      "filters": [
+        {
+          "label": "Art Direction & Content",
+          "tags": [
+            "Art Direction"
+          ]
+        },
+        {
+          "label": "Creative Tech",
+          "tags": [
+            "Creative Tech"
+          ]
+        }
+      ]
+    }
+  ],
+  "projects": [
+    "uws-brownstone",
+    "hrlv-rotunda",
+    "lobby-kaleidoscope",
+    "mayo-clinic",
+    "proj-w",
+    "mcaad",
+    "hospital-campus-expansion",
+    "fidi-condo",
+    "material-light-studies",
+    "fidi-amenities",
+    "lush-cosmetics"
+  ],
+  "about": {
+    "heading": "Designing moments that stay with people.",
+    "paragraphs": [
+      "Samantha Lee Chan is a designer working across architecture, art direction, and interactive technology, bringing a clear creative vision and cross-disciplinary thinking to each experience.",
+      "Currently seeking full-time opportunities with multidisciplinary design teams and creative agencies."
+    ],
+    "email": "samantha.leechan@gmail.com",
+    "links": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/samantha-leechan"
+      },
+      {
+        "label": "CV (PDF)",
+        "file": "samantha-lee-chan-cv.pdf"
+      }
+    ]
+  }
+}

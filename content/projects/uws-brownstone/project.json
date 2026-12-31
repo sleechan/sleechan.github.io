@@ -1,0 +1,92 @@
+{
+  "title": "UWS BROWNSTONE",
+  "firm": "DELSON OR SHERMAN ARCHITECTS",
+  "type": "SINGLE-FAMILY HOME RENOVATION",
+  "location": "MANHATTAN, NEW YORK",
+  "date": "2020-2021",
+  "tags": [
+    "Architectural"
+  ],
+  "cover": {
+    "file": "stairs.webp",
+    "alt": "Hallway and staircase screened by dark timber slats",
+    "crop": [0.0612, 0.0098, 0.8775, 0.9804]
+  },
+  "slides": [
+    {
+      "media": [
+        {
+          "file": "stairs.webp",
+          "alt": "Hallway and staircase screened by dark timber slats",
+          "box": [365, 202, 707, 426],
+          "crop": [-0.5745, 0, 2.1491, 1]
+        }
+      ],
+      "text": [
+        {
+          "box": [367, 647, 705],
+          "align": "center",
+          "title": "BALANCING THE NEW AND OLD",
+          "body": "A gut renovation of a landmarked brownstone that carefully intervenes on the rear facade\nto introduce vertical green space. The design maximizes ceiling height and optimizes\nnatural light and comfort for a three-generation family living within the home."
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "kitchen.webp",
+          "alt": "Kitchen millwork",
+          "box": [138, 202, 380, 460],
+          "crop": [0.003, 0.1538, 0.9939, 0.813]
+        },
+        {
+          "file": "elevations.webp",
+          "alt": "Interior elevation drawings",
+          "box": [542, 202, 760, 460],
+          "crop": [-0.0502, -0.0001, 1.1016, 1]
+        }
+      ],
+      "captions": [
+        {
+          "text": "kitchen millwork",
+          "box": [138, 688, 380]
+        },
+        {
+          "text": "INTERIOR ELEVATIONS",
+          "box": [682, 688, 480]
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "entry.webp",
+          "alt": "First floor entryway",
+          "box": [720, 110, 720, 732],
+          "crop": [-0.0969, 0.0003, 1.1944, 1]
+        },
+        {
+          "file": "floor-plan-1.webp",
+          "alt": "Floor plan",
+          "box": [177, 110, 399, 384]
+        },
+        {
+          "file": "floor-plan-2.webp",
+          "alt": "Floor plan",
+          "box": [177, 502, 399, 301]
+        }
+      ],
+      "captions": [
+        {
+          "text": "FIRST FLOOR ENTRYWAY",
+          "box": [840, 803, 480],
+          "color": "white"
+        },
+        {
+          "text": "FLOOR PLANS",
+          "box": [138, 803, 480]
+        }
+      ]
+    }
+  ]
+}

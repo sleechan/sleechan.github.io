@@ -1,0 +1,9 @@
+dist/
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Undecided or private work must never reach this repo: it will be public,
+# and Git keeps every file ever committed.
+*HOLD*
+*PRIVATE*

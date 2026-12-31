@@ -1,0 +1,126 @@
+{
+  "title": "proj w",
+  "firm": "lab at rockwell group",
+  "type": "experiential design, hospitality",
+  "location": "middle east",
+  "date": "2023",
+  "tags": [
+    "Creative Tech"
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "alt": "Dark planting lit with small points of light",
+    "crop": [0.405, 0, 0.3888, 1]
+  },
+  "slides": [
+    {
+      "media": [
+        {
+          "file": "cover.webp",
+          "alt": "Dark planting lit with small points of light",
+          "box": [0, 110, 1440, 732],
+          "crop": [0, 0.0964, 1, 0.9037]
+        }
+      ],
+      "text": [
+        {
+          "box": [324, 701, 792],
+          "align": "center",
+          "color": "overlay",
+          "title": "MOMENTS OF WONDER IN THE PURSUIT OF SELF-DISCOVERY",
+          "body": "A luxury resort wellness experience centered on transformation and environmental connection. Moments of awe emerge through the digital amplification of natural elements across the property’s main restaurant spaces, inviting visitors into something greater than themselves.",
+          "role": "ROLE: ARCHITECTURAL DESIGN, INTERACTION DESIGN"
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "tabletop.mp4",
+          "poster": "tabletop-poster.webp",
+          "alt": "Light trails spreading from glasses on a tabletop",
+          "box": [542, 202, 760, 460],
+          "crop": [0.0368, 0, 0.9264, 1]
+        },
+        {
+          "file": "table-diagram-1.webp",
+          "alt": "Interaction diagram of guests seated around a table",
+          "box": [215, 202, 226, 226]
+        },
+        {
+          "file": "table-diagram-2.webp",
+          "alt": "Interaction diagram of light on a tabletop",
+          "box": [215, 436, 226, 226]
+        }
+      ],
+      "captions": [
+        {
+          "text": "INTERACtion diagrams",
+          "box": [138, 688, 380]
+        },
+        {
+          "text": "previsualization by others",
+          "box": [682, 688, 480]
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "misting-gate.mp4",
+          "poster": "misting-gate-poster.webp",
+          "alt": "A visitor walking through a misting gate at night",
+          "box": [542, 202, 760, 460]
+        },
+        {
+          "file": "gate-diagram-1.webp",
+          "alt": "Interaction diagram of a misting gate",
+          "box": [215, 202, 226, 226]
+        },
+        {
+          "file": "gate-diagram-2.webp",
+          "alt": "Interaction diagram of a misting gate, lit",
+          "box": [215, 436, 226, 226]
+        }
+      ],
+      "captions": [
+        {
+          "text": "INTERACtion diagrams",
+          "box": [138, 688, 380]
+        },
+        {
+          "text": "previsualization by others",
+          "box": [682, 688, 480]
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "veil-animation.mp4",
+          "poster": "veil-animation-poster.webp",
+          "alt": "Color moving through a hanging veil",
+          "box": [184, 277, 343, 343]
+        },
+        {
+          "file": "table-animation.mp4",
+          "poster": "table-animation-poster.webp",
+          "alt": "Light responding to guests around a table",
+          "box": [548, 278, 343, 343]
+        },
+        {
+          "file": "gate-animation.mp4",
+          "poster": "gate-animation-poster.webp",
+          "alt": "A figure walking through a misting gate",
+          "box": [915, 278, 343, 343]
+        }
+      ],
+      "captions": [
+        {
+          "text": "animated INTERACtion diagrams",
+          "box": [530, 714, 380]
+        }
+      ]
+    }
+  ]
+}

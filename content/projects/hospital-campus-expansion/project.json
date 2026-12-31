@@ -1,0 +1,94 @@
+{
+  "title": "hospital campus expansion",
+  "firm": "foster + partners",
+  "type": "masterplan",
+  "location": "southern united states",
+  "date": "2021",
+  "tags": [
+    "Architectural"
+  ],
+  "cover": {
+    "file": "north-campus.webp",
+    "alt": "View over the gardens of the north campus",
+    "crop": [0.2801, 0, 0.3888, 1]
+  },
+  "slides": [
+    {
+      "media": [
+        {
+          "file": "aerial.webp",
+          "alt": "Aerial view of the expanded campus",
+          "box": [365, 202, 707, 426],
+          "crop": [0.0332, 0, 0.9335, 1]
+        }
+      ],
+      "text": [
+        {
+          "box": [367, 647, 705],
+          "align": "center",
+          "title": "PLANNING FOR RAPID GROWTH AND ITS IMPACT ON A CITY",
+          "body": "A 100-year growth masterplan for a leading healthcare facility to guide growth on newly acquired land. Collaborating with mobility consultants, we helped communicate possibilities for future growth aligned with the client’s goals, introducing sustainable work culture habits that balance long-term growth with sensitivity to the surrounding community."
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "street-section.webp",
+          "alt": "Street section with lanes for walking, cycling and vehicles",
+          "box": [138, 202, 380, 460],
+          "crop": [0.0413, -0.6411, 0.9174, 1.5187]
+        },
+        {
+          "file": "mobility-loops.webp",
+          "alt": "Walking and cycling loops across the campus",
+          "box": [542, 202, 760, 460],
+          "crop": [-0.2196, 0, 1.4391, 1]
+        }
+      ],
+      "captions": [
+        {
+          "text": "mobility upgrade street section",
+          "box": [138, 688, 380]
+        },
+        {
+          "text": "campus mobility + healthy living",
+          "box": [682, 688, 480]
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "north-campus.webp",
+          "alt": "View over the gardens of the north campus",
+          "box": [0, 110, 1440, 732],
+          "crop": [-0.0533, 0, 1.1066, 1]
+        }
+      ],
+      "captions": [
+        {
+          "text": "VIEW OF NORTH CAMPUS FUTURE EXPANSION",
+          "box": [480, 803, 480],
+          "color": "white"
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "experience-diagrams.webp",
+          "alt": "Campus diagrams: connect, collaboration and landmark",
+          "box": [138, 202, 1164, 494],
+          "crop": [-0.096, 0, 1.1919, 1]
+        }
+      ],
+      "captions": [
+        {
+          "text": "campus experience diagrams",
+          "box": [530, 714, 380]
+        }
+      ]
+    }
+  ]
+}

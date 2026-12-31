@@ -1,0 +1,100 @@
+{
+  "title": "LOBBY KALEIDOSCOPE",
+  "firm": "lab at rockwell group",
+  "type": "DIGITAL INTERACTIVE",
+  "location": "MANHATTAN, NEW YORK",
+  "date": "2025",
+  "tags": [
+    "Art Direction",
+    "Creative Tech"
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "alt": "The kaleidoscope screen in the lobby",
+    "crop": [0.0612, 0.0217, 0.8775, 0.8461]
+  },
+  "slides": [
+    {
+      "media": [
+        {
+          "file": "kaleidoscope.mp4",
+          "poster": "kaleidoscope-poster.webp",
+          "alt": "Film of a visitor moving the patterns on the kaleidoscope screen with their hands",
+          "box": [32, 94, 508, 716],
+          "crop": [0, 0.06, 1, 0.793]
+        }
+      ],
+      "text": [
+        {
+          "box": [638, 810, 551],
+          "anchor": "bottom",
+          "title": "the everyday, refracted.",
+          "body": "A digital kaleidoscope feature designed for Rockwell Group’s office renovation. Cycling through facets of a tetrahedron, the installation invites a moment of refresh, greeting visitors and employees as they circulate through the space.",
+          "role": "ROLE: CONTENT DIRECTION, PROGRAMMING, SOFTWARE INSTALLATION"
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "cover.webp",
+          "alt": "The kaleidoscope screen in the lobby",
+          "box": [138, 202, 380, 494],
+          "crop": [0.0025, 0.0364, 0.9949, 0.8621]
+        },
+        {
+          "file": "facet-states.webp",
+          "alt": "Three tetrahedron facet states",
+          "box": [542, 202, 760, 320],
+          "crop": [-0.168, 0, 1.3359, 1]
+        },
+        {
+          "file": "afternoon.webp",
+          "alt": "Afternoon colorway",
+          "box": [798, 626, 247, 44],
+          "crop": [0, 0.8226, 1, 0.1774]
+        },
+        {
+          "file": "morning.webp",
+          "alt": "Morning colorway",
+          "box": [542, 626, 247, 44],
+          "crop": [0, 0.8226, 1, 0.1774]
+        },
+        {
+          "file": "evening.webp",
+          "alt": "Evening colorway",
+          "box": [1055, 626, 247, 44],
+          "crop": [0, 0.8226, 1, 0.1774]
+        }
+      ],
+      "captions": [
+        {
+          "text": "dayparting colorways",
+          "box": [682, 714, 480]
+        },
+        {
+          "text": "tetrahedron facet states",
+          "box": [682, 540, 480]
+        },
+        {
+          "text": "morning",
+          "box": [542, 683, 247],
+          "style": "light",
+          "color": "muted"
+        },
+        {
+          "text": "afternoon",
+          "box": [798, 683, 247],
+          "style": "light",
+          "color": "muted"
+        },
+        {
+          "text": "evening",
+          "box": [1055, 683, 247],
+          "style": "light",
+          "color": "muted"
+        }
+      ]
+    }
+  ]
+}

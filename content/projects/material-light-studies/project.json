@@ -1,0 +1,76 @@
+{
+  "title": "Material/Light Studies",
+  "shortTitle": "R+D",
+  "firm": "lab at rockwell group",
+  "type": "research + development",
+  "location": "manhattan, new york",
+  "date": "2024-2025",
+  "tags": [
+    "Creative Tech"
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "alt": "Scale figure in front of a large glowing disc",
+    "crop": [0.1718, 0, 0.4609, 1]
+  },
+  "slides": [
+    {
+      "media": [
+        {
+          "file": "light-study.webp",
+          "alt": "Hand holding a textured disc over an LED light",
+          "box": [365, 202, 707, 426],
+          "blend": "normal"
+        }
+      ],
+      "text": [
+        {
+          "box": [367, 647, 705],
+          "align": "center",
+          "title": "exploring seamless digital content in space",
+          "body": "A self-guided exploration of digital presence in experiential design—investigating how physical materials and kinetic elements can soften digital illumination, and what it might mean to experience moving content beyond the screen.",
+          "role": "ROLE: RESEARCH, FABRICATION, PROTOTYPING, realtime content mockups"
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "motion-studies.mp4",
+          "poster": "motion-studies-poster.webp",
+          "alt": "Patterned discs and prisms moving with LED light",
+          "box": [138, 202, 1164, 494],
+          "blend": "normal"
+        }
+      ],
+      "captions": [
+        {
+          "text": "LED + MATERIAL MOTION STUDIES",
+          "box": [530, 714, 380]
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "discs.webp",
+          "alt": "Nine patterned discs lit by LEDs",
+          "box": [138, 202, 380, 460],
+          "blend": "normal"
+        },
+        {
+          "file": "cover.webp",
+          "alt": "Scale figure in front of a large glowing disc",
+          "box": [542, 202, 760, 460],
+          "blend": "normal"
+        }
+      ],
+      "captions": [
+        {
+          "text": "LED + MATERIAL MOTION STUDIES",
+          "box": [138, 688, 380]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "title": "MCAAD",
+  "firm": "lab at rockwell group",
+  "type": "EXPERIENTIAL DESIGN, MUSEUM",
+  "location": "WASHINGTON, D.C.",
+  "date": "2023-2025",
+  "tags": [
+    "Art Direction",
+    "Creative Tech"
+  ],
+  "cover": {
+    "file": "tapestry-wall-still.webp",
+    "alt": "Visitors reading the portraits on the tapestry wall"
+  },
+  "slides": [
+    {
+      "media": [
+        {
+          "file": "cover-film.mp4",
+          "poster": "cover.webp",
+          "alt": "Film of the museum experience",
+          "box": [0, 110, 1440, 732],
+          "crop": [0, 0.0481, 1, 0.9037]
+        }
+      ],
+      "text": [
+        {
+          "box": [324, 701, 792],
+          "align": "center",
+          "color": "overlay",
+          "title": "DISCOVERING YOURSELF IN THE STORIES OF OTHERS",
+          "body": "A museum experience exploring the personal and collective threads of building a life in America, with interactives designed to invite reflection on values, memory, and aspiration.",
+          "role": "ROLE: CONTENT DIRECTION, INTERACTION DESIGN, INSTALLATION + PROGRAMMING"
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "tapestry-wall.mp4",
+          "poster": "tapestry-wall-still.webp",
+          "alt": "Portraits on the tapestry wall responding to visitors",
+          "box": [0, 108, 720, 732],
+          "crop": [0.2234, 0, 0.5533, 1]
+        },
+        {
+          "file": "flow-diagram.webp",
+          "alt": "Interaction flow diagram",
+          "box": [719, 93, 721, 423]
+        },
+        {
+          "file": "portrait-states.webp",
+          "alt": "Portrait interaction states: available, locked and triggered",
+          "box": [743, 559, 673, 206]
+        }
+      ],
+      "captions": [
+        {
+          "text": "portrait interaction icon states",
+          "box": [840, 801, 480]
+        },
+        {
+          "text": "interaction flow diagram",
+          "box": [840, 508, 480]
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "archway.mp4",
+          "poster": "archway-still.webp",
+          "alt": "A visitor using the interactive archways",
+          "box": [0, 108, 720, 732],
+          "crop": [0.2234, 0, 0.5533, 1],
+          "blend": "normal"
+        },
+        {
+          "file": "screen-states.webp",
+          "alt": "Screen and archway lighting states",
+          "box": [757, 490, 646, 289]
+        }
+      ],
+      "captions": [
+        {
+          "text": "talent portal archway visual states",
+          "box": [840, 801, 480]
+        }
+      ]
+    }
+  ]
+}

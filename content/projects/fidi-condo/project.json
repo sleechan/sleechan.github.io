@@ -1,0 +1,68 @@
+{
+  "title": "fidi condo",
+  "firm": "delson or sherman architects",
+  "type": "condo interior renovation",
+  "location": "manhattan, new york",
+  "date": "2020-2021",
+  "tags": [
+    "Architectural"
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "alt": "Bathroom with a view into the sauna",
+    "crop": [0.0612, 0.0088, 0.8775, 0.9823],
+    "blend": "normal"
+  },
+  "slides": [
+    {
+      "media": [
+        {
+          "file": "bathroom.webp",
+          "alt": "Renovated bathroom",
+          "box": [32, 94, 508, 716]
+        },
+        {
+          "file": "floor-plan.webp",
+          "phone": "cropped",
+          "alt": "Floor plan",
+          "box": [638, 371, 551, 302],
+          "crop": [0.0747, -0.0893, 1, 1.0165]
+        }
+      ],
+      "text": [
+        {
+          "box": [638, 810, 551],
+          "anchor": "bottom",
+          "title": "DESIGNING FOR LONG TERM COMFORT",
+          "body": "Renovation of an existing unit for a returning client moving into a new home. Adapting the existing layout to introduce elements that signify home and address what comfort means to them."
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "cover.webp",
+          "alt": "Bathroom with a view into the sauna",
+          "box": [138, 202, 380, 460],
+          "crop": [0, 0.0088, 1, 0.9823]
+        },
+        {
+          "file": "millwork-details.webp",
+          "alt": "Sauna and vanity millwork details",
+          "box": [542, 202, 760, 460],
+          "crop": [-0.1555, 0, 1.311, 1]
+        }
+      ],
+      "captions": [
+        {
+          "text": "VIEW OF BATHROOM SAUNA",
+          "box": [138, 688, 380]
+        },
+        {
+          "text": "SAUNa AND VANITY MILLWORK DETAILS",
+          "box": [682, 688, 480]
+        }
+      ]
+    }
+  ]
+}

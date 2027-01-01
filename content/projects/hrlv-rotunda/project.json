@@ -1,0 +1,116 @@
+{
+  "title": "hrlv rotunda",
+  "shortTitle": "HRLV",
+  "firm": "lab at rockwell group",
+  "type": "experiential design, casino",
+  "location": "las vegas, nevada",
+  "date": "2024-present",
+  "tags": [
+    "Art Direction",
+    "Creative Tech"
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "alt": "Visitors walking through a curved rotunda lined with a glowing digital wall",
+    "crop": [0.1629, 0, 0.3888, 1]
+  },
+  "slides": [
+    {
+      "media": [
+        {
+          "file": "reflections.mp4",
+          "poster": "reflections-poster.webp",
+          "alt": "Film of the rotunda with reflections playing across its digital wall",
+          "box": [0, 110, 1440, 732],
+          "crop": [0, 0.0481, 1, 0.9037]
+        }
+      ],
+      "text": [
+        {
+          "box": [324, 701, 792],
+          "align": "center",
+          "color": "overlay",
+          "title": "A SINGULAR MOMENT OF CONNECTION",
+          "body": "A casino rotunda conceived as a shared moment of pause. A dynamic digital wall transforms through the day— ranging from quiet curiosity, collective memory, and moments of pure spectacle.",
+          "role": "ROLE: CONTENT DIRECTION, INTERACTION DESIGN, ARCHITECTURAL DESIGN"
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "interaction-diagrams.webp",
+          "alt": "Interaction diagrams",
+          "box": [542, 202, 760, 460]
+        },
+        {
+          "file": "lidar-1.webp",
+          "alt": "LiDAR coverage study",
+          "box": [182, 164, 292, 164]
+        },
+        {
+          "file": "lidar-2.webp",
+          "alt": "LiDAR coverage study",
+          "box": [182, 331, 292, 164]
+        },
+        {
+          "file": "lidar-3.webp",
+          "alt": "LiDAR coverage study",
+          "box": [182, 498, 292, 164]
+        }
+      ],
+      "captions": [
+        {
+          "text": "LIDAR COVERAGE STUDIES",
+          "box": [138, 688, 380]
+        },
+        {
+          "text": "interaction diagrams",
+          "box": [682, 688, 480]
+        }
+      ]
+    },
+    {
+      "media": [
+        {
+          "file": "slot-reel.mp4",
+          "poster": "slot-reel-poster.webp",
+          "alt": "The rotunda screens showing a slot reel takeover",
+          "box": [720, 110, 720, 732],
+          "crop": [0, -0.299, 1, 1.8074]
+        },
+        {
+          "file": "archival-mode.mp4",
+          "poster": "archival-mode-poster.webp",
+          "alt": "The rotunda screens in archival mode",
+          "box": [0, 110, 720, 732],
+          "crop": [-0.0003, -0.3, 1, 1.8074]
+        },
+        {
+          "file": "slot-reel-strip.webp",
+          "alt": "Slot reel content laid flat",
+          "box": [720, 636, 720, 99],
+          "crop": [0.5416, 0.4049, 0.2777, 0.5986]
+        },
+        {
+          "file": "archival-strip.webp",
+          "alt": "Archival content laid flat",
+          "box": [0, 636, 720, 99],
+          "crop": [0.5425, 0.3961, 0.2799, 0.6037]
+        }
+      ],
+      "captions": [
+        {
+          "text": "archival mode - blur treatment",
+          "box": [120, 766, 480],
+          "style": "light"
+        },
+        {
+          "text": "slot reel takeover",
+          "box": [840, 766, 480],
+          "style": "light"
+        }
+      ]
+    }
+  ]
+}

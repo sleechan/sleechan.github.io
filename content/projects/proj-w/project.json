@@ -8,19 +8,16 @@
     "Creative Tech"
   ],
   "cover": {
-    "file": "cover.webp",
-    "alt": "Dark planting lit with small points of light",
-    "crop": [0.405, 0, 0.3888, 1]
+    "file": "card.webp",
+    "alt": "Dark planting lit with small points of light"
   },
   "slides": [
     {
       "media": [
         {
           "file": "cover.webp",
-          "phone": "cropped",
           "alt": "Dark planting lit with small points of light",
-          "box": [0, 110, 1440, 732],
-          "crop": [0, 0.0964, 1, 0.9037]
+          "box": [0, 110, 1440, 732]
         }
       ],
       "text": [

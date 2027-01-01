@@ -9,8 +9,7 @@
   ],
   "cover": {
     "file": "cover.webp",
-    "alt": "Exterior view of the hospital with curved white terraces",
-    "crop": [0.1719, 0, 0.3771, 1]
+    "alt": "Exterior view of the hospital with curved white terraces"
   },
   "slides": [
     {

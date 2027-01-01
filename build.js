@@ -172,6 +172,20 @@ function phoneLayout(group, folder) {
     const last = items.filter((item) => group.media.includes(item)).at(-1);
     if (group.media.length % 2) layout.set(last, `${layout.get(last)};--column:4`); // centered on its own row
   }
+  // The space above each row: the same as between columns in a grid of matching images, a little more
+  // around captions, and the most where a caption ends one diagram and the next one starts.
+  const isImage = (item) => group.media.includes(item);
+  const isGrid = group.media.every((item) => Math.abs(phoneCrop(folder, item).ratio - phoneCrop(folder, group.media[0]).ratio) < 0.05);
+  let space = 0;
+  items.forEach((item, i) => {
+    const before = items[i - 1];
+    if (before && Math.abs(before.box[1] - item.box[1]) > 3) {
+      const isNext = isImage(item) && !isImage(before);
+      space = isNext ? 32 : isImage(item) && isGrid ? 0 : 6;
+      if (isNext) lines += 2;
+    }
+    layout.set(item, `${layout.get(item)};--above:${space}px`);
+  });
   for (const { title, body, role } of group.text) {
     lines += 1.5 + (title ? Math.ceil(title.length / 34) : 0) + Math.ceil((body ?? '').length / 48) * 1.4 + (role ? 1 + Math.ceil(role.length / 36) : 0);
   }

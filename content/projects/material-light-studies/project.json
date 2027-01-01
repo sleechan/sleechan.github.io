@@ -37,7 +37,6 @@
       "media": [
         {
           "file": "motion-studies.mp4",
-          "phone": "cropped",
           "poster": "motion-studies-poster.webp",
           "alt": "Patterned discs and prisms moving with LED light",
           "box": [138, 202, 1164, 494],

@@ -388,7 +388,7 @@ footer { position: absolute; left: var(--margin); bottom: calc(21 * var(--u)); }
     display: grid;
     grid-template-columns: repeat(12, 1fr);
     align-content: center;
-    gap: 10px 4px;
+    gap: 4px; /* --above adds to this between rows, see phoneLayout in build.js */
     padding: 0 calc((100vw - var(--fit)) / 2);
     overflow: hidden auto;
     background: var(--background);
@@ -400,7 +400,7 @@ footer { position: absolute; left: var(--margin); bottom: calc(21 * var(--u)); }
   }
   /* Nothing overlaps here, so each image can carry its own background to multiply with. */
   .placed, .bleed { background: var(--background); isolation: isolate; }
-  .placed, .bleed, .caption, .text { position: relative; inset: auto; order: var(--order); grid-column: var(--column, auto) / span var(--span, 12); width: auto; }
+  .placed, .bleed, .caption, .text { position: relative; inset: auto; order: var(--order); grid-column: var(--column, auto) / span var(--span, 12); width: auto; margin-top: var(--above, 0); }
   .placed { height: auto; aspect-ratio: var(--shape); }
   .placed .media, .bleed .media { left: var(--left) !important; top: var(--top) !important; width: var(--across) !important; height: var(--down) !important; }
   .bleed { aspect-ratio: var(--shape); }
